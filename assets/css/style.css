@@ -1010,8 +1010,10 @@ audio { width: 100%; height: 44px; accent-color: var(--stage); }
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
-.contact-method .label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 2px; }
-.contact-method .value { color: var(--ink); font-weight: 700; }
+/* display:block stacks the label above the value. These are <span>s, so
+   without it they run together on one line and margin-bottom does nothing. */
+.contact-method .label { display: block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 6px; }
+.contact-method .value { display: block; color: var(--ink); font-weight: 700; }
 
 .social-row { display: flex; gap: 12px; margin-top: 8px; }
 .social-btn {
